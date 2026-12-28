@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Law}{\operatorname{Law}}
+\hypersetup{linkcolor=blue}
+\title{Local stability of Gibbs averages under per-site force errors}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a dimension-independent bound for the error of a single-site Gibbs average when the root mean square force error is small at each site under the perturbed law. The interactions have finite range and uniformly bounded Hessians. We use a logarithmic Sobolev inequality for the reference law and a uniform bound on the centered site variances of the perturbed law. A controlled diffusion follows the perturbed dynamics in a ball while its global entropy relaxes. On a shorter final time interval, spatial propagation and equilibrium gradient decay remove the volume factor. This gives an affirmative answer to Physics Commons PC-91227 for the alchemical free-energy difference.
+\end{abstract}
+
+\section{Statement and application}
+On $\Lambda=\{0,\ldots,m-1\}^3$ use the distance $d(i,j)=\|i-j\|_\infty$ and a variable $x_i\in\R^3$ per site. Let $\mu,\nu$ have normalized densities proportional to $e^{-V},e^{-\widehat V}$ on $\R^{3|\Lambda|}$. Assume $V,\widehat V\in C^2$, with Hessian operator norms at most $K$ and Hessian blocks zero for $d(i,j)>R$, where $R\ge1$. Write
+\[
+ b=-\nabla V,\quad \widehat b=-\nabla\widehat V,\quad
+ h=\widehat b-b,\qquad
+ \max_i\big(\nu |h_i|^2\big)^{1/2}\le\delta .
+\]
+Here $\mu f$ denotes integration. Assume
+\[
+ \operatorname{Ent}_\mu(g^2)\le(2/\rho)\mu|\nabla g|^2,\qquad
+ \max_i\nu|x_i-\nu x_i|^2\le D
+\]
+with $\rho>0$. All constants below depend only on $K,R,\rho,D$.
+
+\medskip\noindent
+\textbf{Theorem.} For every site $o$ and every $1$-Lipschitz $F:\R^3\to[-1,1]$,
+\begin{equation}\label{main}
+ |\nu F(x_o)-\mu F(x_o)|\le C\delta .
+\end{equation}
+The constant is uniform in the size of the box and the location of $o$.
+
+\medskip\noindent
+\textbf{Application to PC-91227 \cite{PC}.}
+Take $V=\beta(U_0+\lambda W(x_0))$ and $\widehat V=\beta(\widehat U_0+\lambda W(x_0))$ at each $\lambda\in[0,1]$. The assumptions hold with $K=\beta\kappa$, $\delta=\beta\varepsilon$ and $D=3/\rho$ by the Poincar\'e inequality for the perturbed law. Write $Z_\lambda,\widehat Z_\lambda$ for the partition functions. Since $|W|\le1$, differentiation under the integral gives
+\[
+ \Delta\widehat G-\Delta G
+ =-\beta^{-1}\log\frac{\widehat Z_1 Z_0}{\widehat Z_0 Z_1}
+ =\int_0^1(\nu_\lambda W-\mu_\lambda W)\,d\lambda .
+\]
+As $\Lip(W)\le1$, the absolute value is at most $C\beta\varepsilon$. No inequality for measures interpolating between the two backgrounds is required.
+
+\section{Entropy and gradient estimates}
+The marginal comparison problems in \cite{Cui,LZ} motivate the use of locality. The question does not assume the conditional transport bound used in \cite[Assumption (A.2)]{LZ}. Instead we estimate the law of an auxiliary process on the full box. Its control acts only near the observation site.
+
+Write $P_t$ for the semigroup with generator $\mathcal L=\Delta+b\cdot\nabla$, reversible in $\mu$. For an adapted square-integrable drift $u$ consider
+\[
+ dY_t=(b(Y_t)+u_t)\,dt+\sqrt2\,dB_t,\qquad Y_0\sim\mu .
+\]
+If $H_t=\HH(\Law(Y_t)\mid\mu)$ denotes relative entropy, then
+\begin{equation}\label{ent}
+ H_t\le\tfrac12\int_0^t e^{-\rho(t-s)}\E |u_s|^2\,ds .
+\end{equation}
+Indeed, the law solves the forward equation with additional velocity $\E[u_t\mid Y_t=y]$. For density $p$ and $g=\log(p/\mu)$, identifying $\mu$ with its density, entropy differentiation gives
+\[
+ H'_t=-\int p|\nabla g|^2+\E[u_t\cdot\nabla g(Y_t)]
+ \le-\tfrac12\int p|\nabla g|^2+\tfrac12\E|u_t|^2 .
+\]
+Logarithmic Sobolev gives $\int p|\nabla g|^2\ge2\rho H_t$.
+
+For precision, one can first convolve the law and flux in space with a centered Gaussian of covariance $\eta^2 I$. With $Z$ an independent standard Gaussian, the additional velocity at $Y_t+\eta Z$ is then the conditional mean of
+$u_t+b(Y_t)-b(Y_t+\eta Z)$. Its squared norm integrated against the smoothed law is bounded by the second moment of this expression. The smoothed initial entropy is at most $K\eta^2(3|\Lambda|)/2$ by convexity of entropy over translates and Taylor's formula for $V$ (the mean score vanishes). Passing to the limit at fixed volume gives \eqref{ent} by lower semicontinuity. Details of the integration by parts are given in the appendix.
+
+For $f(x)=F(x_o)$ we use two gradient bounds. Set $M=(2R+1)^3$ and $A=1+eKM$. Then
+\begin{align}
+ \|\nabla_i P_t f\|_\infty&\le \exp(At-d(i,o)/R),\label{space}\\
+ \|\nabla P_t f\|_{L^2(\mu)}&\le e^{-\rho t}.\label{decay}
+\end{align}
+For \eqref{space}, differentiate the Langevin flow with respect to the initial condition. Each term of order $k$ in the iterated Jacobian equation follows a path of $k$ steps of length at most $R$, with at most $M^k$ choices and norm bounded by $K^k t^k/k!$ per path after integration. The indicator $kR\ge d(i,o)$ is bounded by $e^{k-d(i,o)/R}$. For \eqref{decay}, the Poincar\'e inequality gives a spectral gap $\rho$ for $-\mathcal L$. Apply the spectral theorem to the Dirichlet norm $\|(-\mathcal L)^{1/2}P_t f\|_2$ and use $\mu|\nabla f|^2\le1$. Smooth approximation suffices throughout for Lipschitz $F$.
+
+\section{A controlled copy in a ball}
+We may assume $0<\delta\le e^{-1}$ by boundedness of $F$ (zero error implies identical laws). Let $L\ge1$ and $T\ge1$ be chosen below. Write $Q=\{i:d(i,o)\le RL\}$, so $|Q|\le C(1+L)^3$. Define
+\[
+ B_*=\max_i|\nu x_i-\mu x_i|,\qquad B_0=1+B_* .
+\]
+The means need not be bounded separately. Start stationary processes $X,Z$ of drifts $\widehat b,b$ from independent initial samples with laws $\nu,\mu$, driven by the same Brownian motion with diffusion coefficient $\sqrt2$. Uniformly in time,
+\[
+ \max_i\|X_i(t)-Z_i(t)\|_{L^2}\le C B_0
+\]
+by the centered moment bounds and Poincar\'e for $\mu$.
+
+On $0\le t\le1$ let $Y_i=Z_i+t(X_i-Z_i)$ in $Q$ and $Y_i=Z_i$ outside. This has the noise of $Z$ and additional drift relative to $b(Y)$ given by
+\[
+ u_i=b_i(Z)-b_i(Y)+\mathbf1_{i\in Q}
+ \big[X_i-Z_i+t\{\widehat b_i(X)-b_i(Z)\}\big].
+\]
+Only sites within distance $R$ of $Q$ have a control term. The bound
+$|b_i(x)-b_i(y)|\le K\sum_{d(i,j)\le R}|x_j-y_j|$
+together with $\|h_i(X)\|_{L^2}\le\delta$ gives $\E|u|^2\le C(1+L)^3 B_0^2$.
+
+
+After time one solve the controlled equation with the same noise and
+\[
+ u_i(t)=\mathbf1_{i\in Q} h_i(X_t).
+\]
+Its energy $\E|u|^2$ is at most $|Q|\delta^2$. Thus \eqref{ent} gives
+\begin{equation}\label{relax}
+ \sqrt{H_{1+s}}\le C(1+L)^{3/2}
+ \big(e^{-\rho s/2} B_0+\delta\big),\qquad 0\le s\le T .
+\end{equation}
+The processes agree in $Q$ at time one. Subsequently their difference has drift $b(X)-b(Y)$ plus $\mathbf1_{Q^c}h(X)$, with no noise. Consequently
+\begin{equation}\label{match}
+ \|X_o(1+s)-Y_o(1+s)\|_{L^2}
+ \le C B_0 e^{As-L}.
+\end{equation}
+Indeed, put $a_i(s)=\|X_i(1+s)-Y_i(1+s)\|_{L^2}$ and
+$w(s)=\max_i e^{-d(i,o)/R}a_i(s)$. Taking norms in the integral equation yields
+$w(s)\le C B_0 e^{-L}+s\delta e^{-L}+eKM\int_0^s w(r)\,dr$.
+Gronwall's inequality gives \eqref{match}.
+
+\paragraph{Choice of scales.}
+Let $q=\log(1/\delta)$ and take
+\[
+ \tau=q/(4A),\qquad T=1+2q/\rho+\tau,\qquad L=AT+2q .
+\]
+Then \eqref{match} at $s=T$ is at most $C B_0\delta^2$, and on $T-\tau\le s\le T$,
+\begin{equation}\label{small}
+ \sqrt{H_{1+s}}\le C(1+q)^{3/2}\delta B_0 .
+\end{equation}
+For a Lipschitz function $g$, the entropy inequality and the Herbst bound from logarithmic Sobolev give
+\begin{equation}\label{herbst}
+ |\E g(Y_t)-\mu g|\le \Lip(g)\sqrt{2H_t/\rho}.
+\end{equation}
+Indeed, applying logarithmic Sobolev to $e^{ag/2}$ and integrating the resulting inequality for $a^{-1}\log\mu e^{ag}$ gives $\log\mu e^{a(g-\mu g)}\le a^2\Lip(g)^2/(2\rho)$. Optimize the entropy variational bound in $a$, using truncation for unbounded functions.
+
+Take $o$ attaining $B_*$ and use a unit linear functional of $x_o$ in the direction of the mean difference. Stationarity of $X$, \eqref{match}, \eqref{small} and \eqref{herbst} imply
+\[
+ B_*\le C\big(\delta^2+(1+q)^{3/2}\delta\big)(1+B_*).
+\]
+Choose a fixed $\delta_0\in(0,e^{-1}]$ making the coefficient at most $1/2$ for all $\delta\le\delta_0$. Then $B_0\le2$. This works for each finite box before taking any uniform estimate. For $\delta>\delta_0$ the theorem follows from $2\le2\delta/\delta_0$. Henceforth use $\delta\le\delta_0$ and return to arbitrary $o$.
+
+\clearpage\section{Removing the logarithmic loss}
+Set $t_*=1+T$. The remaining square-root entropy bound \eqref{small} contains a volume factor. On the final interval the backward equation for $P_t$ gives
+\begin{equation}\label{duh}
+ \E f(Y_{t_*})-\mu f
+ =(\Law(Y_{t_*-\tau})-\mu)P_\tau f
+ +\int_0^\tau \E\big[u_{t_*-s}\cdot\nabla P_s f(Y_{t_*-s})\big]\,ds .
+\end{equation}
+This is It\^o's formula for $P_{t_*-t}f(Y_t)$, first for smooth bounded $F$ with bounded derivatives. The drift is globally Lipschitz and locally $C^1$, so interior parabolic regularity and stopping on balls justify the formula. The gradient bound and square-integrability of the control allow removal of the stops.
+
+For bounded $g$ and a probability $\pi$, Jensen's inequality gives
+$\|\sqrt{d\pi/d\mu}-1\|_{L^2(\mu)}^2\le\HH(\pi\mid\mu)=H$ when $H$ is finite. Thus
+\begin{align}
+ \|g\|_{L^2(\pi)}&\le\|g\|_{L^2(\mu)}+\|g\|_\infty\sqrt H,\label{hell}\\
+ |(\pi-\mu)g|&\le2\sqrt H\,\|g-\mu g\|_{L^2(\mu)}
+                  +H\|g-\mu g\|_\infty .\label{hell2}
+\end{align}
+For the second inequality expand the density as $(1+(\sqrt{d\pi/d\mu}-1))^2$. By \eqref{hell2}, the spectral gap and \eqref{small}, the first term on the right of \eqref{duh} is bounded in absolute value by
+\[
+ C\left((1+q)^{3/2}\delta e^{-\rho\tau}+(1+q)^3\delta^2\right)\le C\delta .
+\]
+
+For the integral, Cauchy--Schwarz at each site and \eqref{hell} bound the absolute integrand by
+\begin{equation}\label{two}
+ \delta\sum_{i\in Q}\|\nabla_iP_s f\|_{L^2(\mu)}
+ +\delta\sqrt{H_{t_*-s}}\sum_{i\in Q}\|\nabla_iP_s f\|_\infty .
+\end{equation}
+No independence between the control and $Y$ is needed. By \eqref{space} the second sum is at most $C e^{As}$, since $\sum_i e^{-d(i,o)/R}\le C$. Hence the second contribution integrated up to $\tau$ is at most
+\[
+ C\delta^2(1+q)^{3/2} e^{A\tau}
+ =C\delta^{7/4}(1+q)^{3/2}\le C\delta .
+\]
+For the first sum use the geometric mean of \eqref{space} and \eqref{decay} with weights $\alpha=\rho/(2(A+\rho))$ and $1-\alpha$. Each summand is bounded by
+\[
+ e^{-\alpha d(i,o)/R}e^{-\rho s/2}.
+\]
+This is summable in space and integrable over all positive times, uniformly over boxes. Thus \eqref{two} integrates to at most $C\delta$. Combining \eqref{duh} with \eqref{match} at $s=T$ and stationarity of $X$ proves \eqref{main}. \hfill$\square$
+
+\clearpage\appendix
+\section{Justification of the entropy estimate}
+Here are details for the spatial smoothing used in \eqref{ent}. Fix the volume, a finite time horizon and $\eta>0$. Write $p$ for the smoothed density, $v$ for the additional conditional velocity described above and $g=\log(p/\mu)$. The weak equation is
+\[
+ \partial_t p=\operatorname{div}\big(p(\nabla g-v)\big).
+\]
+On each compact set $p$ is bounded below uniformly in time, by the uniform second moment and Gaussian smoothing. Time derivatives are locally integrable by convolution of the forward equation. The ordinary score of $p$ is the conditional mean of $-Z/\eta$ given $Y_t+\eta Z$, so $\int p|\nabla g|^2$ is integrable in time by the linear growth of $b$. The required second moments follow from the Lipschitz drift, finite initial moments and finite control energy. In particular $|\log p|$ has at most quadratic growth by the Gaussian lower bound obtained by restricting the convolution to a fixed ball carrying at least half the mass. The same growth bound holds for the log density of $\mu$ by the Hessian bound.
+
+For a direct cutoff argument use convex functions $\Phi_n$ with $\Phi_n(1)=\Phi_n'(1)=0$ and $\Phi_n''(r)=\mathbf1_{1/n<r<n}/r$ for $r>0$. They increase to $r\log r-r+1$. Differentiate $\int\Phi_n(p/\mu)\,d\mu$ first with a spatial cutoff equal to one on the ball of radius $J$, vanishing outside radius $2J$, with gradient bounded by $C/J$. The boundary term integrated in time tends to zero since $|\Phi_n'|\le\log n$ and $p(|\nabla g|+|v|)$ is integrable. The chain rule for the Lipschitz derivative $\Phi_n'$ gives the interior integrand
+\[
+ \mathbf1_{1/n<p/\mu<n}\,p(-|\nabla g|^2+v\cdot\nabla g).
+\]
+Let $J$ and then $n$ tend to infinity. Monotone convergence for entropy and dominated convergence for the interior terms yield the integrated entropy identity on every time interval. The logarithmic Sobolev inequality extends to $\sqrt{p/\mu}$ by cutoff and approximation. This proves the differential estimate for the smoothed law. The limit $\eta\downarrow0$ in the energy bound follows by $L^2$ convergence of the drift increment.
+
+\begin{thebibliography}{9}
+\bibitem{PC} Physics Commons, \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-91227}{PC-91227}. See the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10976}{original formulation and admissible class}.
+\bibitem{Cui} T. Cui, S. Liu and X. T. Tong, Stein's method for marginals on large graphical models, \href{https://arxiv.org/abs/2410.11771}{arXiv:2410.11771}.
+\bibitem{LZ} D. Lacker and F. Zhou, A hierarchical entropy method for the delocalization of bias in high-dimensional Langevin Monte Carlo, \href{https://arxiv.org/abs/2509.08619}{arXiv:2509.08619}.
+\end{thebibliography}
+\end{document}
+
+
