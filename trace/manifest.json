@@ -1,0 +1,30 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91227",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-28T10:42:34Z",
+  "ended": "2026-12-28T10:50:33Z",
+  "events": 95,
+  "events_with_time": 95,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Scoped to the original PC-91227 research turn through delivery of the proof. Other turns, later publication steps and environment metadata are excluded.",
+    "Public messages and tool events only. No private model reasoning or internal instructions. Helper definitions from earlier turns are outside the excerpt.",
+    "Some catalog lists, third-party web excerpts and rendered page images omitted. Original tool output limits apply. Article.pdf is in the repository."
+  ],
+  "removed": {
+    "local paths and runtime identifiers": "redacted"
+  },
+  "sources": [
+    {
+      "file": "codex-session-prefix.jsonl",
+      "sha256": "c76f8a49a9563b572e0beb2d5bf7c08cf02d091226e5249be2544efcaa73f203",
+      "records": 694
+    }
+  ]
+}
